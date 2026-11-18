@@ -5,21 +5,35 @@
 #SBATCH --time=36:00:00
 #SBATCH --gres=gpu:gh200:4
 #SBATCH --cpus-per-task=72
-#SBATCH --error=/users/YOURUSER/log/marx_error.log
-#SBATCH --output=/users/YOURUSER/log/marx_out.log 
+#SBATCH --mem=868344
+#SBATCH --array=0
+#SBATCH --output=/users/mnelimar/logs/marx_%A_%a.out
+#SBATCH --error=/users/mnelimar/logs/marx_%A_%a.err
 
-export TRANSFORMERS_CACHE= /scratch/project_2013576/cache
+export TRANSFORMERS_CACHE=/scratch/project_2013576/cache
 export HF_HOME=/scratch/project_2013576/cache
 
-module purge
-module load pytorch
-cd /project_appl/project_2013576/code/
+module load python-pytorch
+cd /projappl/project_2013576/code/
 
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
-export PATH=/scratch/project_2013576/
+export MODELPATH=/scratch/project_2013576/
 
-python3 causal-finetune.py
-python3 mask-finetune.py
-python3 causal-validate.py
-python3 mask-validate.py
+MODELS=(
+  "openai-community/gpt2"
+  "distilbert/distilgpt2"
+  "microsoft/phi-2"
+  "meta-llama/Llama-3.2-3B"
+  "google/gemma-3-4b-it"
+  "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+  "google/gemma-3-12b-it"
+  "mistralai/Mixtral-8x7B-v0.1"
+  "meta-llama/Llama-3.3-70B-Instruct"
+)
+read -r MODEL MODE <<< "${MODELS[$SLURM_ARRAY_TASK_ID]}"
+
+python3 causal-finetune.py "$MODEL"
+#python3 mask-finetune.py
+#python3 causal-validate.py
+#python3 mask-validate.py
