@@ -1,4 +1,5 @@
 import os
+import sys
 
 import transformers
 import torch
@@ -13,18 +14,13 @@ import gc
 
 PATH = os.environ.get("PATH", "./")
 
-models = """openai-community/gpt2
-distilbert/distilgpt2
-microsoft/phi-2
-meta-llama/Llama-3.2-3B
-mistralai/Mixtral-8x7B-v0.1
-google/gemma-3-4b-it
-google/gemma-3-12b-it
-deepseek-ai/DeepSeek-R1-Distill-Llama-8B
-openai/gpt-oss-20b
-meta-llama/Llama-3.3-70B-Instruct
-"""
-models = models.split("\n")
+models = open("causal.txt").read().splitlines()
+
+try:
+    model_index = int( sys.argv[1] )
+    models = [ models[ model_index ] ]
+except:
+    print("Running all models")
 
 for model_name in models:
 

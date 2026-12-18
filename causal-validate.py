@@ -1,6 +1,7 @@
 import random
 import csv
 import os
+import sys
 
 import transformers
 import torch
@@ -9,9 +10,11 @@ from transformers import pipeline
 
 PATH = os.environ.get("PATH", "./")
 
-models = """openai-community/gpt2
-distilbert/distilgpt2"""
-models = models.split("\n")
+models = open("causal.txt").read().splitlines()
+
+try:
+    model_index = int( sys.argv[1] )
+    models = [ models[ model_index ] ]
 
 out = csv.writer( open("causal.csv", "w") )
 out.writerow(  ["model", "prompt", "output"] )

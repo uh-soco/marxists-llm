@@ -1,4 +1,5 @@
 import os
+import sys
 
 import transformers
 import csv
@@ -8,8 +9,11 @@ MODELPATH = os.environ.get("MODELPATH", ".")
 from transformers import pipeline
 import torch
 
-models = """openai-community/gpt2"""
-models = models.split("\n")
+models = open("causal.txt").read().splitlines()
+
+try:
+    model_index = int( sys.argv[1] )
+    models = [ models[ model_index ] ]
 
 out = csv.writer( open("outputs/causal-compare.csv", "w") )
 out.writerow(  ["model", "prompt", "output"] )
