@@ -6,7 +6,7 @@
 #SBATCH --gres=gpu:gh200:4
 #SBATCH --cpus-per-task=72
 #SBATCH --mem=868344
-#SBATCH --array=0
+#SBATCH --array=0-8
 #SBATCH --output=/users/mnelimar/logs/marx_%A_%a.out
 #SBATCH --error=/users/mnelimar/logs/marx_%A_%a.err
 

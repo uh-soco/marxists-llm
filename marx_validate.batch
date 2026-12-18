@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH --job-name=MarxLLM
+#SBATCH --account=project_2013576
+#SBATCH --partition=gpumedium
+#SBATCH --time=36:00:00
+#SBATCH --gres=gpu:gh200:1
+#SBATCH --cpus-per-task=20
+#SBATCH --mem=868344
+#SBATCH --output=/users/mnelimar/logs/marx_%A_VALIDATE.out
+#SBATCH --error=/users/mnelimar/logs/marx_%A_VALIDATE.err
+
+export TRANSFORMERS_CACHE=/scratch/project_2013576/cache
+export HF_HOME=/scratch/project_2013576/cache
+
+module load python-pytorch
+cd /projappl/project_2013576/code/
+
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+export MODELPATH=/scratch/project_2013576/
+
+python3 causal-validate.py
